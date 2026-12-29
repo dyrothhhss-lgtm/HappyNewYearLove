@@ -1,0 +1,318 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17070d">
+  <title>A Little More Us — 2027</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="assets/music.mp3" type="audio/mpeg">
+</audio>
+
+<button id="soundBtn" class="sound">♫ SOUND ON</button>
+
+<main>
+
+  <!-- OPENING -->
+  <section class="scene active" id="intro">
+    <div class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">A NEW CHAPTER · 2027</p>
+
+        <h1>A Little More Us</h1>
+
+        <p class="script">
+          somewhere between all the moments, i'm glad it was you.
+        </p>
+
+        <button class="main-btn" onclick="begin()">
+          LET'S BEGIN ↗
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHOICE -->
+  <section class="scene" id="choice">
+    <p class="eyebrow">WELCOME TO OUR LITTLE WORLD</p>
+
+    <h2>How would you like to begin?</h2>
+
+    <div class="choice-buttons">
+      <button class="main-btn" onclick="startVideo()">
+        WATCH THE VIDEO
+      </button>
+
+      <button class="outline-btn" onclick="go('letter')">
+        EXPLORE THE WEBSITE
+      </button>
+    </div>
+  </section>
+
+  <!-- LETTER -->
+  <section class="scene" id="letter">
+    <p class="eyebrow">A LETTER FOR YOU</p>
+
+    <h2>Something I wanted to say...</h2>
+
+    <div class="envelope" onclick="openLetter()">
+      <div class="envelope-flap"></div>
+      <span>OPEN ME ♡</span>
+    </div>
+
+    <div class="letter-content" id="letterContent">
+      <h2>Hi, you.</h2>
+
+      <p>Before this year ends, I just wanna say thank you.</p>
+
+      <p>
+        Thank you for being part of my days, for every little
+        conversation, random jokes, and moments that somehow
+        became my favorite memories.
+      </p>
+
+      <p>
+        I don't know what the next chapter will look like,
+        but I hope we get to make more memories, discover
+        new places, and collect more stories together.
+      </p>
+
+      <p>
+        Here's to more of us, more laughter, and more
+        moments worth remembering.
+      </p>
+
+      <p>Happy New Year. I'm glad I met you.</p>
+    </div>
+
+    <button class="outline-btn" onclick="go('memories')">
+      CONTINUE ↗
+    </button>
+  </section>
+
+  <!-- MEMORY -->
+  <section class="scene" id="memories">
+    <p class="eyebrow">LITTLE MOMENTS, BIG MEMORIES</p>
+
+    <img
+      class="memory-photo"
+      src="assets/cover.jpg"
+      alt="Our memory"
+    >
+
+    <h2>One picture, a thousand memories.</h2>
+
+    <p class="script">
+      wish we could pause these moments forever.
+    </p>
+
+    <button class="main-btn" onclick="go('corner')">
+      NEXT ↗
+    </button>
+  </section>
+
+  <!-- MENU -->
+  <section class="scene" id="corner">
+    <p class="eyebrow">OUR LITTLE CORNER</p>
+
+    <h2>Little things we can do together.</h2>
+
+    <div class="menu-grid">
+      <button onclick="go('wishlist')">
+        ♡<br>Our Wishlist
+      </button>
+
+      <button onclick="go('game')">
+        ✧<br>A Little Game
+      </button>
+
+      <button onclick="go('questions')">
+        ✉<br>Questions For You
+      </button>
+    </div>
+
+    <button class="outline-btn" onclick="go('photobooth')">
+      SEE OUR PHOTOBOOTH ↗
+    </button>
+  </section>
+
+  <!-- WISHLIST -->
+  <section class="scene" id="wishlist">
+    <p class="eyebrow">OUR LITTLE PLANS</p>
+
+    <h2>Our Wishlist</h2>
+
+    <p>Things we haven't done yet, but someday we will.</p>
+
+    <div class="wish-list">
+      <label><input type="checkbox"> Watch the sunset together</label>
+      <label><input type="checkbox"> Take more pictures</label>
+      <label><input type="checkbox"> Visit a new place</label>
+      <label><input type="checkbox"> Have a movie night</label>
+      <label><input type="checkbox"> Make more memories</label>
+    </div>
+
+    <button class="outline-btn" onclick="go('corner')">
+      BACK
+    </button>
+  </section>
+
+  <!-- GAME -->
+  <section class="scene" id="game">
+    <p class="eyebrow">LET'S PLAY</p>
+
+    <h2>How well do you know us?</h2>
+
+    <p>Who is more likely to start a random conversation?</p>
+
+    <div class="game-options">
+      <button onclick="answer('You, obviously.')">ME</button>
+      <button onclick="answer('Definitely you.')">YOU</button>
+      <button onclick="answer('Both of us, probably.')">BOTH</button>
+    </div>
+
+    <p id="gameAnswer"></p>
+
+    <button class="outline-btn" onclick="go('corner')">
+      BACK
+    </button>
+  </section>
+
+  <!-- QUESTIONS -->
+  <section class="scene" id="questions">
+    <p class="eyebrow">JUST BETWEEN US</p>
+
+    <h2>Questions For You</h2>
+
+    <div class="question-list">
+
+      <details>
+        <summary>What's your favorite memory of us?</summary>
+        <p>Every little moment that made an ordinary day special.</p>
+      </details>
+
+      <details>
+        <summary>Where would you take me if we could go anywhere?</summary>
+        <p>Somewhere beautiful, as long as we get to go together.</p>
+      </details>
+
+      <details>
+        <summary>What's one thing you want us to do this year?</summary>
+        <p>Make more memories worth keeping.</p>
+      </details>
+
+    </div>
+
+    <button class="outline-btn" onclick="go('corner')">
+      BACK
+    </button>
+  </section>
+
+  <!-- PHOTOBOOTH -->
+  <section class="scene" id="photobooth">
+    <p class="eyebrow">THREE FRAMES, ENDLESS MEMORIES</p>
+
+    <h2>Our Photobooth</h2>
+
+    <div class="photo-strip">
+      <img
+        src="assets/photobooth.jpg"
+        alt="Our three-frame photobooth"
+      >
+    </div>
+
+    <p class="script">
+      little moments, forever ours.
+    </p>
+
+    <button class="main-btn" onclick="go('fireworks')">
+      ONE LAST THING ↗
+    </button>
+  </section>
+
+  <!-- FIREWORKS VIDEO -->
+  <section class="scene fireworks-scene" id="fireworks">
+
+    <video
+      class="fireworks-video"
+      id="fireworksVideo"
+      muted
+      loop
+      playsinline
+      preload="metadata"
+    >
+      <source src="assets/fireworks.mp4" type="video/mp4">
+    </video>
+
+    <div class="fireworks-overlay"></div>
+
+    <div class="fireworks-content">
+
+      <p class="eyebrow">A NEW CHAPTER BEGINS</p>
+
+      <h2>Here's to another year.</h2>
+
+      <p class="script">
+        May this year bring us closer to everything we've been dreaming about.
+      </p>
+
+      <button class="main-btn" onclick="go('thanks')">
+        CONTINUE ↗
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- ENDING -->
+  <section class="scene" id="thanks">
+
+    <p class="eyebrow">THE LAST PAGE</p>
+
+    <h1>Thank You.</h1>
+
+    <p class="script">
+      and that's another chapter with you.
+    </p>
+
+    <div class="final-text">
+
+      <p>Thank you for making this year a little more special.</p>
+
+      <p>
+        I hope we get to look back at this someday
+        and smile at how far we've come.
+      </p>
+
+      <p>
+        Here's to another year, more memories,
+        and more little moments that belong to us.
+      </p>
+
+      <h2>Happy New Year ♡</h2>
+
+      <p class="script">— with love, always.</p>
+
+    </div>
+
+    <button class="outline-btn" onclick="go('intro')">
+      START AGAIN ↺
+    </button>
+
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
